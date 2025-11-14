@@ -1,0 +1,27 @@
+scanner:
+  include_patterns:
+    - "**/*.py"
+  exclude_patterns:
+    - "tests/**"
+    - "build/**"
+    - "dist/**"
+  max_file_size_bytes: 200000
+
+models:
+  function_level:
+    model_name: "Salesforce/codet5-small"
+    device: "auto"
+    batch_size: 4
+    max_input_tokens: 1024
+  file_level:
+    model_name: "allenai/led-base-16384"
+    device: "auto"
+    batch_size: 1
+    max_input_tokens: 8192
+  repository_level:
+    model_name: "allenai/led-base-16384"
+    device: "auto"
+    batch_size: 1
+    max_input_tokens: 12288
+
+output_dir: "outputs"
